@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-gray-300;
+  }
+  
+  body {
+    @apply font-sans antialiased;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+  
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+@layer utilities {
+  .xp-button {
+    @apply bg-gradient-to-b from-white to-gray-200 border border-gray-400 rounded-xp;
+    @apply shadow-xp hover:shadow-xp-hover;
+    @apply transition-all duration-200;
+    @apply active:shadow-xp-inset;
+  }
+  
+  .xp-window {
+    @apply bg-white border border-gray-400 rounded-xp;
+    @apply shadow-lg;
+  }
+  
+  .xp-progress {
+    @apply bg-gray-200 border border-gray-400 rounded-xp overflow-hidden;
+    @apply shadow-xp-inset;
+  }
+  
+  .xp-progress-bar {
+    @apply bg-gradient-to-r from-bv-blue-400 to-bv-blue-300;
+    @apply h-full transition-all duration-500;
+    @apply relative;
+  }
+  
+  .xp-progress-bar::after {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.3) 0%,
+      transparent 50%,
+      rgba(0, 0, 0, 0.1) 50%,
+      transparent 100%
+    );
+  }
+}
+
